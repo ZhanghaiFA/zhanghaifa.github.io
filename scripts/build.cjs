@@ -27,7 +27,7 @@ function asset(file) {
 const MONTHS = { January: '01', February: '02', March: '03', April: '04', May: '05', June: '06', July: '07', August: '08', September: '09', October: '10', November: '11', December: '12' };
 function bibtex(paper) {
   const year = paper.date.split(' ')[1];
-  return `@misc{${paper.bibKey},\n  title = {${paper.bibTitle}},\n  author = {${paper.authors.join(' and ')}},\n  year = {${year}},\n  eprint = {${paper.id}},\n  archivePrefix = {arXiv},\n  primaryClass = {${paper.primaryClass || 'cs.CV'}},${paper.accepted ? '\n  note = {Accepted to ' + paper.venue + '},' : ''}\n  url = {https://arxiv.org/abs/${paper.id}}\n}`;
+  return `@misc{${paper.bibKey},\n  title = {${paper.bibTitle}},\n  author = {${(paper.preprintAuthors || paper.authors).join(' and ')}},\n  year = {${year}},\n  eprint = {${paper.id}},\n  archivePrefix = {arXiv},\n  primaryClass = {${paper.primaryClass || 'cs.CV'}},${paper.accepted && !paper.preprintAuthors ? '\n  note = {Accepted to ' + paper.venue + '},' : ''}\n  url = {https://arxiv.org/abs/${paper.id}}\n}`;
 }
 function publication(paper) {
   const base = 'paper.' + paper.key + '.';
@@ -36,12 +36,12 @@ function publication(paper) {
   if (!MONTHS[month]) throw new Error('Unknown month in date: ' + paper.date);
   if (paper.accepted && !paper.venue) throw new Error('Accepted paper needs a venue: ' + paper.key);
   const venue = paper.accepted
-    ? `<span class="venue accepted" data-content-title="ui.acceptedNote" title="${escape(content.ui.acceptedNote)}">${escape(paper.venue)}</span>`
+    ? `<span class="venue accepted">${escape(paper.venue)} · Accepted</span>`
     : tx('ui.preprint', 'span', 'class="venue"');
   return `<article class="publication" id="${paper.key}" aria-labelledby="paper-${paper.key}">
-    <p class="publication-meta">${venue}<span class="meta-sep" aria-hidden="true">·</span>${tx(base + 'date', 'time', `datetime="${year}-${MONTHS[month]}"`)}</p>
+    <p class="publication-meta">${venue}${paper.accepted ? '' : `<span class="meta-sep" aria-hidden="true">·</span>${tx(base + 'date', 'time', `datetime="${year}-${MONTHS[month]}"`)}`}</p>
     <h3 id="paper-${paper.key}"><a href="${abs}">${tx(base + 'title')}</a></h3>
-    <p class="authors">${paper.authors.map(author => author === 'Haifa Zhang' ? '<strong>' + escape(author) + '</strong>' : escape(author)).join(', ')}</p>
+    <p class="authors">${paper.authors.map(author => author === 'Haifa Zhang' ? '<strong>' + escape(author) + '</strong>' : `<span>${escape(author)}</span>`).join(', ')}</p>
     ${tx(base + 'takeaway', 'p', 'class="paper-takeaway"')}
     <figure class="paper-figure">
       <a class="figure-link" href="${paper.figure}" data-figure="${paper.key}" aria-label="${escape(paper.alt)}" data-content-aria-label="${base}alt">
@@ -51,7 +51,7 @@ function publication(paper) {
     </figure>
     <aside class="result-box" aria-label="Key result"><div class="result-metric">${tx(base + 'metric', 'strong')}${tx(base + 'metricLabel', 'span', 'class="metric-context"')}</div><div class="result-text">${tx(base + 'resultHighlight', 'p', 'class="result-highlight"')}${tx(base + 'resultCondition', 'p', 'class="result-condition"')}</div></aside>
     <ul class="paper-keywords" aria-label="Research keywords">${paper.keywords.map(keyword => `<li>${escape(keyword)}</li>`).join('')}</ul>
-    <div class="paper-links"><a href="${abs}" aria-label="arXiv: ${escape(paper.title)}">arXiv</a><a href="https://arxiv.org/pdf/${paper.id}" aria-label="PDF: ${escape(paper.title)}">PDF</a><details class="citation">${tx('ui.citation', 'summary')}<pre><code>${escape(bibtex(paper))}</code></pre></details><details class="paper-details"><summary>${tx('ui.paperDetails')}</summary><dl class="paper-explanation"><div>${tx('ui.problem', 'dt')}${tx(base + 'problem', 'dd')}</div><div>${tx('ui.method', 'dt')}${tx(base + 'method', 'dd')}</div><div>${tx('ui.result', 'dt')}<dd>${tx(base + 'result')} <a href="${paper.resultSource}" target="_blank" rel="noopener noreferrer">${tx('ui.evidence')}</a></dd></div></dl></details></div>
+    <div class="paper-links"><a href="${abs}" aria-label="arXiv: ${escape(paper.title)}">arXiv</a><a href="https://arxiv.org/pdf/${paper.id}" aria-label="PDF: ${escape(paper.title)}">PDF</a><details class="citation">${tx(paper.preprintAuthors ? 'ui.preprintCitation' : 'ui.citation', 'summary')}<pre><code>${escape(bibtex(paper))}</code></pre></details><details class="paper-details"><summary>${tx('ui.paperDetails')}</summary><dl class="paper-explanation"><div>${tx('ui.problem', 'dt')}${tx(base + 'problem', 'dd')}</div><div>${tx('ui.method', 'dt')}${tx(base + 'method', 'dd')}</div><div>${tx('ui.result', 'dt')}<dd>${tx(base + 'result')} <a href="${paper.resultSource}" target="_blank" rel="noopener noreferrer">${tx('ui.evidence')}</a></dd></div></dl></details></div>
   </article>`;
 }
 // Papers are grouped under their year, in the order they appear in content.js.
@@ -59,6 +59,7 @@ const years = [...new Set(content.papers.map(paper => paper.date.split(' ')[1]))
 const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 // Every "researchN" key in content.js becomes one row of the research interests list.
 const interests = Object.keys(content.ui).filter(key => /^research\d+$/.test(key));
+const recent = content.papers.filter(p => p.shortName && p.accepted);
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -87,6 +88,7 @@ const html = `<!doctype html>
       <section class="about" id="about" aria-labelledby="name-heading">
         <h1 id="name-heading">${tx('profile.name')}</h1>
         <div class="bio-lines">${tx('profile.bio', 'p', 'class="bio"')}${tx('profile.researchIntro', 'p', 'class="research-intro"')}${tx('profile.researchExtension', 'p', 'class="research-extension"')}</div>
+        ${recent.length ? `<div class="recent">${tx('ui.recent', 'span')}${recent.map(p => `<a href="#${escape(p.key)}">${escape(p.shortName)} · ${escape(p.venue)}</a>`).join('')}</div>` : ''}
       </section>
       <section class="research-section" id="research" aria-labelledby="research-heading"><div class="section-heading">${tx('ui.researchTitle', 'h2', 'id="research-heading"')}</div><dl class="research-list">
       ${interests.map(key => `<div class="research-area">${tx('ui.' + key, 'dt')}${tx('ui.' + key + 'Text', 'dd')}</div>`).join('\n      ')}

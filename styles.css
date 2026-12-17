@@ -50,6 +50,13 @@ h1 { font-family: var(--serif); font-size: clamp(2.4rem,4.2vw,3.1rem); font-weig
 .bio-lines { margin-top: 1.4rem; display: grid; gap: .95rem; max-width: 41rem; }
 .bio-lines p { font-size: 1.125rem; line-height: 1.72; color: var(--text); }
 
+.recent { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem 1.15rem; margin-top: 1.45rem; font: .9rem/1.6 var(--sans); }
+.recent span { font-weight: 600; color: var(--ink); }
+.recent a { display: inline-block; }
+@media (max-width: 620px) {
+  .recent { flex-direction: column; gap: .28rem; }
+}
+
 /* Section headings */
 .research-section, .publications-section, .contact-section { margin-top: 3.5rem; }
 .section-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line-strong); }
@@ -67,10 +74,11 @@ h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height
 .publication-year + .publication { padding-top: .9rem; }
 .publication-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem; font-family: var(--sans); font-size: .8125rem; color: var(--faint); }
 .venue.accepted { color: var(--accent); font-weight: 600; }
-.publication h3 { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.38; font-weight: 400; margin-top: .3rem; letter-spacing: -.008em; max-width: 44rem; }
+.publication h3 { text-wrap: balance; font-family: var(--serif); font-size: 1.3125rem; line-height: 1.38; font-weight: 400; margin-top: .3rem; letter-spacing: -.008em; max-width: 44rem; }
 .publication h3 a { color: var(--ink); text-decoration: none; }
 .publication h3 a:hover { color: var(--accent); }
 .authors { font-family: var(--sans); font-size: .875rem; color: var(--muted); line-height: 1.7; margin-top: .45rem; }
+.authors > * { white-space: nowrap; }
 .authors strong { font-weight: 600; color: var(--ink); }
 .paper-takeaway { font-style: italic; font-size: 1.0625rem; line-height: 1.6; color: var(--text); margin-top: .8rem; max-width: 41rem; }
 .paper-figure { margin-top: 1.15rem; min-width: 0; }

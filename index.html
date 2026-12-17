@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I am a Ph.D. student in the School of Electrical and Information Engineering at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo. I work on multimodal perception that keeps working when its sensors don’t: cameras and LiDAR that go missing, degrade, or disagree with each other. Most of my papers come down to deciding how much to trust each input before fusing it.">
+  <meta name="description" content="I am a Ph.D. student in the School of Electrical and Information Engineering at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo. I design object detectors that adapt when sensors fail or disagree. I study how to weight camera, LiDAR, depth, and thermal data before combining them.">
   <meta name="theme-color" content="#fbfaf7">
   <title>Haifa Zhang · Tianjin University</title>
   <link rel="canonical" href="https://zhanghaifa.github.io/">
-  <link rel="icon" href="./favicon.svg?v=0e0d23b613" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=6c02d2198e">
-  <script src="./profile.js?v=30af9c5982" defer></script><script src="./content.js?v=4b37fc932e" defer></script><script src="./site.js?v=a381dea8b9" defer></script>
+  <link rel="icon" href="./favicon.svg?v=0e0d23b613" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=c132b8b6fd">
+  <script src="./profile.js?v=e4a10c7f01" defer></script><script src="./content.js?v=8714528a65" defer></script><script src="./site.js?v=a381dea8b9" defer></script>
 </head>
 <body>
   <a data-content="ui.skip" class="skip-link" href="#main">Skip to content</a>
@@ -25,20 +25,67 @@
     <main id="main">
       <section class="about" id="about" aria-labelledby="name-heading">
         <h1 id="name-heading"><span data-content="profile.name">Haifa Zhang</span></h1>
-        <div class="bio-lines"><p data-content="profile.bio" class="bio">I am a Ph.D. student in the School of Electrical and Information Engineering at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.</p><p data-content="profile.researchIntro" class="research-intro">I work on multimodal perception that keeps working when its sensors don’t: cameras and LiDAR that go missing, degrade, or disagree with each other. Most of my papers come down to deciding how much to trust each input before fusing it.</p><p data-content="profile.researchExtension" class="research-extension">Recently I have been trying to broaden my methodology. I believe the ideas behind multimodal methods are shared across problems, so I am looking at how well our methods generalize to other kinds of platforms.</p></div>
+        <div class="bio-lines"><p data-content="profile.bio" class="bio">I am a Ph.D. student in the School of Electrical and Information Engineering at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.</p><p data-content="profile.researchIntro" class="research-intro">I design object detectors that adapt when sensors fail or disagree. I study how to weight camera, LiDAR, depth, and thermal data before combining them.</p><p data-content="profile.researchExtension" class="research-extension">I also study how UAVs can share observations and how robots can adapt as individual joints lose strength.</p></div>
+        <div class="recent"><span data-content="ui.recent">Recent acceptances</span><a href="#grace">Grace-BEV · IEEE TPAMI</a><a href="#fmrr">FMRR · Neurocomputing</a></div>
       </section>
       <section class="research-section" id="research" aria-labelledby="research-heading"><div class="section-heading"><h2 data-content="ui.researchTitle" id="research-heading">Research interests</h2></div><dl class="research-list">
-      <div class="research-area"><dt data-content="ui.research1">Robust multimodal fusion</dt><dd data-content="ui.research1Text">Routing and correcting information when modalities are missing, degraded, or in conflict.</dd></div>
-      <div class="research-area"><dt data-content="ui.research2">3D &amp; cooperative perception</dt><dd data-content="ui.research2Text">Sensor fusion and information sharing across cameras, LiDAR, and UAV agents.</dd></div>
-      <div class="research-area"><dt data-content="ui.research3">Robots under degradation</dt><dd data-content="ui.research3Text">Camera–LiDAR calibration that maintains itself, and control policies that adapt to worn actuators.</dd></div>
-      <div class="research-area"><dt data-content="ui.research4">Visual evidence in VLMs</dt><dd data-content="ui.research4Text">How vision-language models use what they see, and small interventions that make them more reliable.</dd></div>
+      <div class="research-area"><dt data-content="ui.research1">Robust multimodal fusion</dt><dd data-content="ui.research1Text">Estimating how much to trust each sensor when its readings degrade, disappear, or conflict with other inputs.</dd></div>
+      <div class="research-area"><dt data-content="ui.research2">3D &amp; cooperative perception</dt><dd data-content="ui.research2Text">Combining camera and LiDAR observations for 3D detection and sharing information across UAVs.</dd></div>
+      <div class="research-area"><dt data-content="ui.research3">Adaptive robot control</dt><dd data-content="ui.research3Text">Estimating changes in joint strength and adapting control policies when actuators lose capacity.</dd></div>
+      <div class="research-area"><dt data-content="ui.research4">Visual evidence in VLMs</dt><dd data-content="ui.research4Text">Studying which visual cues influence the answers of vision-language models.</dd></div>
       </dl></section>
-      <section id="publications" class="publications-section" aria-labelledby="publications-heading"><div class="section-heading"><h2 data-content="ui.papersTitle" id="publications-heading">Publications</h2><span data-content="ui.papersCount" class="section-note">6 papers, all first-author</span></div>
+      <section id="publications" class="publications-section" aria-labelledby="publications-heading"><div class="section-heading"><h2 data-content="ui.papersTitle" id="publications-heading">Selected publications</h2><span data-content="ui.papersCount" class="section-note">7 first-author papers</span></div>
         <div class="publication-year"><span>2026</span></div>
-        <article class="publication" id="degunet" aria-labelledby="paper-degunet">
-    <p class="publication-meta"><span class="venue accepted" data-content-title="ui.acceptedNote" title="Acceptance reported in the arXiv Comments field">ECCV 2026</span><span class="meta-sep" aria-hidden="true">·</span><time data-content="paper.degunet.date" datetime="2026-07">July 2026</time></p>
+        <article class="publication" id="grace" aria-labelledby="paper-grace">
+    <p class="publication-meta"><span class="venue accepted">IEEE TPAMI · Accepted</span></p>
+    <h3 id="paper-grace"><a href="https://arxiv.org/abs/2605.30983"><span data-content="paper.grace.title">Can BEV Perception Gracefully Degrade under Sensor Failures?</span></a></h3>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Haoyu Wang</span>, <span>Zheng Li</span>, <span>Zhiqiang Zuo</span></p>
+    <p data-content="paper.grace.takeaway" class="paper-takeaway">Grace-BEV keeps a camera-only path available when LiDAR fails.</p>
+    <figure class="paper-figure">
+      <a class="figure-link" href="./images/grace-framework.png" data-figure="grace" aria-label="Original Figure 2: TrustGate controls LiDAR-guided and pure-vision branches, followed by FailSafe Fusion and a detection head." data-content-aria-label="paper.grace.alt">
+        <img src="./images/grace-framework.png" width="829" height="392" loading="lazy" decoding="async" alt="Original Figure 2: TrustGate controls LiDAR-guided and pure-vision branches, followed by FailSafe Fusion and a detection head." data-content-alt="paper.grace.alt">
+      </a>
+      <figcaption><span data-content="paper.grace.caption">Figure 2. TrustGate weights the LiDAR-guided and camera-only branches before the detector combines their features.</span> <a href="https://arxiv.org/pdf/2605.30983v2#page=3" target="_blank" rel="noopener noreferrer"><span data-content="ui.originalFigure">Original figure</span></a></figcaption>
+    </figure>
+    <aside class="result-box" aria-label="Key result"><div class="result-metric"><strong data-content="paper.grace.metric">0.0 → 34.7</strong><span data-content="paper.grace.metricLabel" class="metric-context">mAP · Complete LiDAR loss</span></div><div class="result-text"><p data-content="paper.grace.resultHighlight" class="result-highlight">3D detection with cameras alone</p><p data-content="paper.grace.resultCondition" class="result-condition">BEVFusion-AD on nuScenes-R with all LiDAR points removed.</p></div></aside>
+    <ul class="paper-keywords" aria-label="Research keywords"><li>BEV perception</li><li>Sensor failures</li><li>Reliability-aware fusion</li></ul>
+    <div class="paper-links"><a href="https://arxiv.org/abs/2605.30983" aria-label="arXiv: Can BEV Perception Gracefully Degrade under Sensor Failures?">arXiv</a><a href="https://arxiv.org/pdf/2605.30983" aria-label="PDF: Can BEV Perception Gracefully Degrade under Sensor Failures?">PDF</a><details class="citation"><summary data-content="ui.preprintCitation">arXiv BibTeX</summary><pre><code>@misc{zhang2026grace,
+  title = {Can {BEV} Perception Gracefully Degrade under Sensor Failures?},
+  author = {Haifa Zhang and Yijing Wang and Zhiqiang Zuo},
+  year = {2026},
+  eprint = {2605.30983},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2605.30983}
+}</code></pre></details><details class="paper-details"><summary><span data-content="ui.paperDetails">Method &amp; experimental details</span></summary><dl class="paper-explanation"><div><dt data-content="ui.problem">The problem</dt><dd data-content="paper.grace.problem">Camera–LiDAR BEV detectors can collapse under LiDAR failure, even when cameras still provide usable information.</dd></div><div><dt data-content="ui.method">The approach</dt><dd data-content="paper.grace.method">A learned router combines visual features from two branches. One uses LiDAR to project images into a bird’s-eye view. The other works from images alone. The detector learns to use the camera-only path before joint training.</dd></div><div><dt data-content="ui.result">Key result</dt><dd><span data-content="paper.grace.result">When LiDAR is unavailable on nuScenes-R, Grace-BEV raises BEVFusion-AD from 0.0 to 34.7 mAP. With both sensors working, mAP rises from 68.1 to 69.2. The model adds 1.2 million parameters.</span> <a href="https://arxiv.org/pdf/2605.30983v2#page=6" target="_blank" rel="noopener noreferrer"><span data-content="ui.evidence">Result source</span></a></dd></div></dl></details></div>
+  </article>
+<article class="publication" id="fmrr" aria-labelledby="paper-fmrr">
+    <p class="publication-meta"><span class="venue accepted">Neurocomputing · Accepted</span></p>
+    <h3 id="paper-fmrr"><a href="https://arxiv.org/abs/2611.37120"><span data-content="paper.fmrr.title">Interference-Aware Frequency-Domain Fusion for Multi-Modal Saliency Detection</span></a></h3>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Haoyu Wang</span>, <span>Zheng Li</span>, <span>Zhiqiang Zuo</span></p>
+    <p data-content="paper.fmrr.takeaway" class="paper-takeaway">FMRR uses each input’s frequency spectrum to weight its contribution before fusion.</p>
+    <figure class="paper-figure">
+      <a class="figure-link" href="./images/fmrr-framework.png" data-figure="fmrr" aria-label="Two branches extract Fourier statistics, and a shared network assigns weights to the RGB and auxiliary features before they enter the detector." data-content-aria-label="paper.fmrr.alt">
+        <img src="./images/fmrr-framework.png" width="1600" height="902" loading="lazy" decoding="async" alt="Two branches extract Fourier statistics, and a shared network assigns weights to the RGB and auxiliary features before they enter the detector." data-content-alt="paper.fmrr.alt">
+      </a>
+      <figcaption><span data-content="paper.fmrr.caption">Figure 2. FMRR uses both input spectra to weight the RGB and depth or thermal features before fusion.</span> <a href="https://arxiv.org/pdf/2611.37120v1#page=4" target="_blank" rel="noopener noreferrer"><span data-content="ui.originalFigure">Original figure</span></a></figcaption>
+    </figure>
+    <aside class="result-box" aria-label="Key result"><div class="result-metric"><strong data-content="paper.fmrr.metric">0.736 → 0.890</strong><span data-content="paper.fmrr.metricLabel" class="metric-context">S-measure · RGB unavailable</span></div><div class="result-text"><p data-content="paper.fmrr.resultHighlight" class="result-highlight">Salient object detection with depth alone</p><p data-content="paper.fmrr.resultCondition" class="result-condition">ConTriNet with FMRR and modality dropout, averaged over five RGB-D datasets and five training runs.</p></div></aside>
+    <ul class="paper-keywords" aria-label="Research keywords"><li>Salient object detection</li><li>RGB-D and RGB-T</li><li>Frequency-domain fusion</li></ul>
+    <div class="paper-links"><a href="https://arxiv.org/abs/2611.37120" aria-label="arXiv: Interference-Aware Frequency-Domain Fusion for Multi-Modal Saliency Detection">arXiv</a><a href="https://arxiv.org/pdf/2611.37120" aria-label="PDF: Interference-Aware Frequency-Domain Fusion for Multi-Modal Saliency Detection">PDF</a><details class="citation"><summary data-content="ui.preprintCitation">arXiv BibTeX</summary><pre><code>@misc{zhang2026fmrr,
+  title = {Interference-Aware Frequency-Domain Fusion for Multi-Modal Saliency Detection},
+  author = {Haifa Zhang and Yijing Wang and Zhiqiang Zuo},
+  year = {2026},
+  eprint = {2611.37120},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2611.37120}
+}</code></pre></details><details class="paper-details"><summary><span data-content="ui.paperDetails">Method &amp; experimental details</span></summary><dl class="paper-explanation"><div><dt data-content="ui.problem">The problem</dt><dd data-content="paper.fmrr.problem">An unreliable depth or thermal image can introduce false object boundaries. A detector also needs to find salient objects when one input is missing entirely.</dd></div><div><dt data-content="ui.method">The approach</dt><dd data-content="paper.fmrr.method">FMRR compares Fourier amplitude statistics from both inputs and uses them to weight each stream’s features before fusion. During training, modality dropout teaches the same detector to work with one input or both.</dd></div><div><dt data-content="ui.result">Key result</dt><dd><span data-content="paper.fmrr.result">Across five RGB-D benchmarks, adding FMRR and modality dropout to ConTriNet raises the mean S-measure from 0.736 to 0.890 with depth alone, from 0.855 to 0.893 with RGB alone, and from 0.885 to 0.901 with both inputs.</span> <a href="https://arxiv.org/pdf/2611.37120v1#page=8" target="_blank" rel="noopener noreferrer"><span data-content="ui.evidence">Result source</span></a></dd></div></dl></details></div>
+  </article>
+<article class="publication" id="degunet" aria-labelledby="paper-degunet">
+    <p class="publication-meta"><span class="venue accepted">ECCV 2026 · Accepted</span></p>
     <h3 id="paper-degunet"><a href="https://arxiv.org/abs/2607.12419"><span data-content="paper.degunet.title">DeGuNet: Depth-Guided Ultra-Compact Backbones for Efficient LiDAR-Camera 3D Detection</span></a></h3>
-    <p class="authors"><strong>Haifa Zhang</strong>, Yijing Wang, Peixi Peng, Zhiqiang Zuo</p>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Peixi Peng</span>, <span>Zhiqiang Zuo</span></p>
     <p data-content="paper.degunet.takeaway" class="paper-takeaway">Use sparse depth to build a smaller image backbone for 3D perception.</p>
     <figure class="paper-figure">
       <a class="figure-link" href="./images/degunet-framework.png" data-figure="degunet" aria-label="Original Figure 1: RGB and projected LiDAR depth guide three image backbone stages, followed by LiteNeck, LSS, fusion and 3D detection." data-content-aria-label="paper.degunet.alt">
@@ -59,33 +106,10 @@
   url = {https://arxiv.org/abs/2607.12419}
 }</code></pre></details><details class="paper-details"><summary><span data-content="ui.paperDetails">Method &amp; experimental details</span></summary><dl class="paper-explanation"><div><dt data-content="ui.problem">The problem</dt><dd data-content="paper.degunet.problem">Large image backbones pretrained on 2D tasks add overhead to 3D detection, while sparse LiDAR projections require careful handling of valid geometric cues.</dd></div><div><dt data-content="ui.method">The approach</dt><dd data-content="paper.degunet.method">DeGuNet combines depth-completion pretraining, mask-aware feature extraction, and progressive cross-modal guidance to learn compact image features aligned with 3D geometry.</dd></div><div><dt data-content="ui.result">Key result</dt><dd><span data-content="paper.degunet.result">For BEVFusion’23, the A100 efficiency test (batch size 1, 256 × 704 images) reports GPU memory dropping from 20.46 to 6.86 GB (−66.5%) and speed rising from 4.4 to 5.1 FPS. Methods use their recommended inference configurations.</span> <a href="https://arxiv.org/html/2607.12419v1#S5.T4" target="_blank" rel="noopener noreferrer"><span data-content="ui.evidence">Result source</span></a></dd></div></dl></details></div>
   </article>
-<article class="publication" id="grace" aria-labelledby="paper-grace">
-    <p class="publication-meta"><span data-content="ui.preprint" class="venue">arXiv preprint</span><span class="meta-sep" aria-hidden="true">·</span><time data-content="paper.grace.date" datetime="2026-05">May 2026</time></p>
-    <h3 id="paper-grace"><a href="https://arxiv.org/abs/2605.30983"><span data-content="paper.grace.title">Can BEV Perception Gracefully Degrade under Sensor Failures?</span></a></h3>
-    <p class="authors"><strong>Haifa Zhang</strong>, Yijing Wang, Haoyu Wang, Zheng Li, Zhiqiang Zuo</p>
-    <p data-content="paper.grace.takeaway" class="paper-takeaway">Keep a visual fallback when LiDAR fails.</p>
-    <figure class="paper-figure">
-      <a class="figure-link" href="./images/grace-framework.png" data-figure="grace" aria-label="Original Figure 2: TrustGate controls LiDAR-guided and pure-vision branches, followed by FailSafe Fusion and a detection head." data-content-aria-label="paper.grace.alt">
-        <img src="./images/grace-framework.png" width="829" height="392" loading="lazy" decoding="async" alt="Original Figure 2: TrustGate controls LiDAR-guided and pure-vision branches, followed by FailSafe Fusion and a detection head." data-content-alt="paper.grace.alt">
-      </a>
-      <figcaption><span data-content="paper.grace.caption">Figure 2. TrustGate routes between depth-guided and vision-only branches; FailSafe Fusion combines their features for detection.</span> <a href="https://arxiv.org/html/2605.30983v1/fig_framework_overview.png" target="_blank" rel="noopener noreferrer"><span data-content="ui.originalFigure">Original figure</span></a></figcaption>
-    </figure>
-    <aside class="result-box" aria-label="Key result"><div class="result-metric"><strong data-content="paper.grace.metric">0.0 → 34.7</strong><span data-content="paper.grace.metricLabel" class="metric-context">mAP (%) · BEVFusion-AD · complete LiDAR dropout</span></div><div class="result-text"><p data-content="paper.grace.resultHighlight" class="result-highlight">A visual fallback under LiDAR failure</p><p data-content="paper.grace.resultCondition" class="result-condition">nuScenes-R with complete LiDAR dropout; cameras remain available.</p></div></aside>
-    <ul class="paper-keywords" aria-label="Research keywords"><li>BEV perception</li><li>Sensor failures</li><li>Reliability-aware fusion</li></ul>
-    <div class="paper-links"><a href="https://arxiv.org/abs/2605.30983" aria-label="arXiv: Can BEV Perception Gracefully Degrade under Sensor Failures?">arXiv</a><a href="https://arxiv.org/pdf/2605.30983" aria-label="PDF: Can BEV Perception Gracefully Degrade under Sensor Failures?">PDF</a><details class="citation"><summary data-content="ui.citation">BibTeX</summary><pre><code>@misc{zhang2026grace,
-  title = {Can {BEV} Perception Gracefully Degrade under Sensor Failures?},
-  author = {Haifa Zhang and Yijing Wang and Haoyu Wang and Zheng Li and Zhiqiang Zuo},
-  year = {2026},
-  eprint = {2605.30983},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url = {https://arxiv.org/abs/2605.30983}
-}</code></pre></details><details class="paper-details"><summary><span data-content="ui.paperDetails">Method &amp; experimental details</span></summary><dl class="paper-explanation"><div><dt data-content="ui.problem">The problem</dt><dd data-content="paper.grace.problem">Camera–LiDAR BEV detectors can collapse under LiDAR failure, even when cameras still provide usable information.</dd></div><div><dt data-content="ui.method">The approach</dt><dd data-content="paper.grace.method">Grace-BEV uses TrustGate to estimate LiDAR reliability and route between LiDAR-guided and vision-only BEV features. FailSafe Fusion and three-phase training with modality dropout help preserve the fallback.</dd></div><div><dt data-content="ui.result">Key result</dt><dd><span data-content="paper.grace.result">On nuScenes-R with complete LiDAR dropout, BEVFusion-AD with Grace-BEV reaches 34.7% mAP versus 0.0% for its baseline. On clean data, the same configuration improves mAP from 68.1% to 69.2%.</span> <a href="https://arxiv.org/html/2605.30983v1#S4.T1" target="_blank" rel="noopener noreferrer"><span data-content="ui.evidence">Result source</span></a></dd></div></dl></details></div>
-  </article>
 <article class="publication" id="reinseg" aria-labelledby="paper-reinseg">
     <p class="publication-meta"><span data-content="ui.preprint" class="venue">arXiv preprint</span><span class="meta-sep" aria-hidden="true">·</span><time data-content="paper.reinseg.date" datetime="2026-11">November 2026</time></p>
     <h3 id="paper-reinseg"><a href="https://arxiv.org/abs/2611.02648"><span data-content="paper.reinseg.title">ReinSeg: Retrieval-Guided Bounded Multimodal Refinement for 3-D Road Anomaly Segmentation</span></a></h3>
-    <p class="authors"><strong>Haifa Zhang</strong>, Yijing Wang, Zhiqiang Zuo</p>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Zhiqiang Zuo</span></p>
     <p data-content="paper.reinseg.takeaway" class="paper-takeaway">Let LiDAR points look up camera context, and cap how far that context can move them.</p>
     <figure class="paper-figure">
       <a class="figure-link" href="./images/reinseg-framework.png" data-figure="reinseg" aria-label="Original Figure 1: LiDAR BEV queries cross-attend to a visual memory built from surround-view images, followed by bounded refinement and a frozen LIDO scorer." data-content-aria-label="paper.reinseg.alt">
@@ -108,7 +132,7 @@
 <article class="publication" id="calibswitch" aria-labelledby="paper-calibswitch">
     <p class="publication-meta"><span data-content="ui.preprint" class="venue">arXiv preprint</span><span class="meta-sep" aria-hidden="true">·</span><time data-content="paper.calibswitch.date" datetime="2026-10">October 2026</time></p>
     <h3 id="paper-calibswitch"><a href="https://arxiv.org/abs/2610.41352"><span data-content="paper.calibswitch.title">CalibSwitch: Observation-Driven Camera-LiDAR Extrinsic Recovery and Selective Maintenance for Multimodal Perception</span></a></h3>
-    <p class="authors"><strong>Haifa Zhang</strong>, Yijing Wang, Zhiqiang Zuo</p>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Zhiqiang Zuo</span></p>
     <p data-content="paper.calibswitch.takeaway" class="paper-takeaway">Estimate the extrinsics from scratch, then decide frame by frame whether the new estimate is worth switching to.</p>
     <figure class="paper-figure">
       <a class="figure-link" href="./images/calibswitch-framework.png" data-figure="calibswitch" aria-label="Original Figure 1: an observe, generate, select, detect pipeline with CAEG cross-modal attention and the SRCP keep-or-update switch." data-content-aria-label="paper.calibswitch.alt">
@@ -131,7 +155,7 @@
 <article class="publication" id="jointhealth" aria-labelledby="paper-jointhealth">
     <p class="publication-meta"><span data-content="ui.preprint" class="venue">arXiv preprint</span><span class="meta-sep" aria-hidden="true">·</span><time data-content="paper.jointhealth.date" datetime="2026-10">October 2026</time></p>
     <h3 id="paper-jointhealth"><a href="https://arxiv.org/abs/2610.41348"><span data-content="paper.jointhealth.title">Joint-Health-Aware Reinforcement Learning for Robust Robot Control Under Actuator Degradation</span></a></h3>
-    <p class="authors"><strong>Haifa Zhang</strong>, Yijing Wang, Zhiqiang Zuo</p>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Zhiqiang Zuo</span></p>
     <p data-content="paper.jointhealth.takeaway" class="paper-takeaway">Estimate how much each joint can still do, and let the policy plan around it.</p>
     <figure class="paper-figure">
       <a class="figure-link" href="./images/jointhealth-framework.png" data-figure="jointhealth" aria-label="Original Figure 2: a training pipeline with a damage gate and HealthNet above, and a deployment loop with HealthNet feeding the controller policy below." data-content-aria-label="paper.jointhealth.alt">
@@ -154,7 +178,7 @@
 <article class="publication" id="routing" aria-labelledby="paper-routing">
     <p class="publication-meta"><span data-content="ui.preprint" class="venue">arXiv preprint</span><span class="meta-sep" aria-hidden="true">·</span><time data-content="paper.routing.date" datetime="2026-08">August 2026</time></p>
     <h3 id="paper-routing"><a href="https://arxiv.org/abs/2608.15261"><span data-content="paper.routing.title">Boundary-Aligned Contribution Routing for Robust Optical–SAR Object Detection</span></a></h3>
-    <p class="authors"><strong>Haifa Zhang</strong>, Yijing Wang, Haoyu Wang, Zheng Li, Zhiqiang Zuo</p>
+    <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Haoyu Wang</span>, <span>Zheng Li</span>, <span>Zhiqiang Zuo</span></p>
     <p data-content="paper.routing.takeaway" class="paper-takeaway">Control each modality’s contribution before fusion spreads its errors.</p>
     <figure class="paper-figure">
       <a class="figure-link" href="./images/routing-framework.png" data-figure="routing" aria-label="Original Figure 2: Feature Router for frequently fused networks above, Semantic Router before late fusion below." data-content-aria-label="paper.routing.alt">
@@ -178,7 +202,7 @@
       <section id="contact" class="contact-section" aria-labelledby="contact-heading"><div class="section-heading"><h2 data-content="ui.contactTitle" id="contact-heading">Contact</h2></div><a class="contact-email" href="mailto:zhanghaifa@tju.edu.cn" data-link="email"><span data-content="profile.email">zhanghaifa@tju.edu.cn</span></a><p><span data-content="ui.contactNote">Email is the best way to reach me.</span></p><p class="contact-address"><span data-content="profile.school">School of Electrical and Information Engineering</span><br><span data-content="profile.university">Tianjin University</span>, <span data-content="profile.location">Tianjin, China</span></p></section>
     </main>
   </div>
-  <footer class="site-footer"><span>© <span id="year">2026</span> <span data-content="profile.name">Haifa Zhang</span> · <span data-content="ui.updated">Last updated</span> November 2026</span><a href="#about"><span data-content="ui.backTop">Back to top</span></a></footer>
+  <footer class="site-footer"><span>© <span id="year">2026</span> <span data-content="profile.name">Haifa Zhang</span> · <span data-content="ui.updated">Last updated</span> December 2026</span><a href="#about"><span data-content="ui.backTop">Back to top</span></a></footer>
   <dialog id="figure-dialog" aria-labelledby="figure-dialog-title"><div class="dialog-toolbar"><h2 data-content="ui.figureDialog" id="figure-dialog-title">Paper figure</h2><button type="button" id="close-figure"><span data-content="ui.close">Close</span> <span aria-hidden="true">×</span></button></div><img id="expanded-figure" alt=""><p id="expanded-caption"></p></dialog>
 </body>
 </html>
