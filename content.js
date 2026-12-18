@@ -164,10 +164,10 @@ window.HOMEPAGE_CONTENT = {
         "Yijing Wang",
         "Zhiqiang Zuo"
       ],
-      "figure": "./images/reinseg-framework.png",
-      "width": 1600,
-      "height": 539,
-      "figureSource": "https://arxiv.org/html/2611.02648v1/figures/fig1_reinseg_editable.png",
+      "figure": "./images/reinseg-framework.png?v=9e651e80e9",
+      "width": 2200,
+      "height": 1273,
+      "figureSource": "./images/reinseg-framework.png?v=9e651e80e9",
       "resultSource": "https://arxiv.org/html/2611.02648v1#S4.T2",
       "bibKey": "zhang2026reinseg",
       "bibTitle": "{ReinSeg}: Retrieval-Guided Bounded Multimodal Refinement for {3-D} Road Anomaly Segmentation",
@@ -182,8 +182,8 @@ window.HOMEPAGE_CONTENT = {
       "resultHighlight": "+8.13 AP, and FPR95 falls from 34.85% to 10.61%",
       "resultCondition": "STU validation, official evaluator; LIDO and ReinSeg share the same point support.",
       "metricLabel": "AP (%) · STU validation · LIDO → ReinSeg",
-      "caption": "Figure 1. Occupied LiDAR BEV queries retrieve context from an eight-view visual memory; a relative-norm-bounded residual returns it to the point features before the frozen LIDO scorer.",
-      "alt": "Original Figure 1: LiDAR BEV queries cross-attend to a visual memory built from surround-view images, followed by bounded refinement and a frozen LIDO scorer."
+      "caption": "ReinSeg uses eight camera views to refine LiDAR features. Bounding each update helps the detector reject false alarms while retaining points on road hazards.",
+      "alt": "ReinSeg framework showing LiDAR queries retrieving camera features. The before-and-after views show two false alarms removed and a road hazard retained."
     },
     {
       "key": "calibswitch",

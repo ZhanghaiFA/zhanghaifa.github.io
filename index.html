@@ -7,7 +7,7 @@
   <title>Haifa Zhang · Tianjin University</title>
   <link rel="canonical" href="https://zhanghaifa.github.io/">
   <link rel="icon" href="./favicon.svg?v=0e0d23b613" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=c132b8b6fd">
-  <script src="./profile.js?v=e4a10c7f01" defer></script><script src="./content.js?v=8714528a65" defer></script><script src="./site.js?v=a381dea8b9" defer></script>
+  <script src="./profile.js?v=e4a10c7f01" defer></script><script src="./content.js?v=4a3410c875" defer></script><script src="./site.js?v=a381dea8b9" defer></script>
 </head>
 <body>
   <a data-content="ui.skip" class="skip-link" href="#main">Skip to content</a>
@@ -112,10 +112,10 @@
     <p class="authors"><strong>Haifa Zhang</strong>, <span>Yijing Wang</span>, <span>Zhiqiang Zuo</span></p>
     <p data-content="paper.reinseg.takeaway" class="paper-takeaway">Let LiDAR points look up camera context, and cap how far that context can move them.</p>
     <figure class="paper-figure">
-      <a class="figure-link" href="./images/reinseg-framework.png" data-figure="reinseg" aria-label="Original Figure 1: LiDAR BEV queries cross-attend to a visual memory built from surround-view images, followed by bounded refinement and a frozen LIDO scorer." data-content-aria-label="paper.reinseg.alt">
-        <img src="./images/reinseg-framework.png" width="1600" height="539" loading="lazy" decoding="async" alt="Original Figure 1: LiDAR BEV queries cross-attend to a visual memory built from surround-view images, followed by bounded refinement and a frozen LIDO scorer." data-content-alt="paper.reinseg.alt">
+      <a class="figure-link" href="./images/reinseg-framework.png?v=9e651e80e9" data-figure="reinseg" aria-label="ReinSeg framework showing LiDAR queries retrieving camera features. The before-and-after views show two false alarms removed and a road hazard retained." data-content-aria-label="paper.reinseg.alt">
+        <img src="./images/reinseg-framework.png?v=9e651e80e9" width="2200" height="1273" loading="lazy" decoding="async" alt="ReinSeg framework showing LiDAR queries retrieving camera features. The before-and-after views show two false alarms removed and a road hazard retained." data-content-alt="paper.reinseg.alt">
       </a>
-      <figcaption><span data-content="paper.reinseg.caption">Figure 1. Occupied LiDAR BEV queries retrieve context from an eight-view visual memory; a relative-norm-bounded residual returns it to the point features before the frozen LIDO scorer.</span> <a href="https://arxiv.org/html/2611.02648v1/figures/fig1_reinseg_editable.png" target="_blank" rel="noopener noreferrer"><span data-content="ui.originalFigure">Original figure</span></a></figcaption>
+      <figcaption><span data-content="paper.reinseg.caption">ReinSeg uses eight camera views to refine LiDAR features. Bounding each update helps the detector reject false alarms while retaining points on road hazards.</span> <a href="./images/reinseg-framework.png?v=9e651e80e9" target="_blank" rel="noopener noreferrer"><span data-content="ui.originalFigure">Original figure</span></a></figcaption>
     </figure>
     <aside class="result-box" aria-label="Key result"><div class="result-metric"><strong data-content="paper.reinseg.metric">27.54 → 35.67</strong><span data-content="paper.reinseg.metricLabel" class="metric-context">AP (%) · STU validation · LIDO → ReinSeg</span></div><div class="result-text"><p data-content="paper.reinseg.resultHighlight" class="result-highlight">+8.13 AP, and FPR95 falls from 34.85% to 10.61%</p><p data-content="paper.reinseg.resultCondition" class="result-condition">STU validation, official evaluator; LIDO and ReinSeg share the same point support.</p></div></aside>
     <ul class="paper-keywords" aria-label="Research keywords"><li>3D anomaly segmentation</li><li>Cross-modal retrieval</li><li>Bounded refinement</li></ul>
