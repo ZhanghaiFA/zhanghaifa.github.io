@@ -10,6 +10,6 @@ window.HOMEPAGE_PROFILE = {
   "email": "zhanghaifa@tju.edu.cn",
   "githubUrl": "https://github.com/ZhanghaiFA",
   "bio": "I am a third-year Ph.D. student at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.",
-  "researchIntro": "I study multimodal fusion and robust perception for autonomous systems. My work focuses on how self-driving vehicles and teams of UAVs can detect objects in 3D when sensors fail or produce misleading data. I develop methods that adjust how much each sensor or viewpoint contributes to a prediction.",
-  "researchExtension": "I also work on embodied AI, using reinforcement learning to help robots adapt to changes in joint strength."
+  "researchIntro": "I study multimodal fusion and robust perception for autonomous vehicles and UAVs. A detector can learn to recognize objects without learning when to distrust a sensor. I seek to understand where human knowledge should guide learning and where neural networks should be free to discover their own solutions.",
+  "researchExtension": "I also explore this question in embodied AI, using reinforcement learning to help robots adapt to changes in joint strength."
 };

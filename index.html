@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I am a third-year Ph.D. student at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo. I study multimodal fusion and robust perception for autonomous systems. My work focuses on how self-driving vehicles and teams of UAVs can detect objects in 3D when sensors fail or produce misleading data. I develop methods that adjust how much each sensor or viewpoint contributes to a prediction.">
+  <meta name="description" content="I am a third-year Ph.D. student at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo. I study multimodal fusion and robust perception for autonomous vehicles and UAVs. A detector can learn to recognize objects without learning when to distrust a sensor. I seek to understand where human knowledge should guide learning and where neural networks should be free to discover their own solutions.">
   <meta name="theme-color" content="#fbfaf7">
   <title>Haifa Zhang · Tianjin University</title>
   <link rel="canonical" href="https://zhanghaifa.github.io/">
   <link rel="icon" href="./favicon.svg?v=0e0d23b613" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=c132b8b6fd">
-  <script src="./profile.js?v=2d77790ae8" defer></script><script src="./content.js?v=bce80c8553" defer></script><script src="./site.js?v=a381dea8b9" defer></script>
+  <script src="./profile.js?v=07d4639a66" defer></script><script src="./content.js?v=eb6c49ba25" defer></script><script src="./site.js?v=a381dea8b9" defer></script>
 </head>
 <body>
   <a data-content="ui.skip" class="skip-link" href="#main">Skip to content</a>
@@ -25,12 +25,12 @@
     <main id="main">
       <section class="about" id="about" aria-labelledby="name-heading">
         <h1 id="name-heading"><span data-content="profile.name">Haifa Zhang</span></h1>
-        <div class="bio-lines"><p data-content="profile.bio" class="bio">I am a third-year Ph.D. student at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.</p><p data-content="profile.researchIntro" class="research-intro">I study multimodal fusion and robust perception for autonomous systems. My work focuses on how self-driving vehicles and teams of UAVs can detect objects in 3D when sensors fail or produce misleading data. I develop methods that adjust how much each sensor or viewpoint contributes to a prediction.</p><p data-content="profile.researchExtension" class="research-extension">I also work on embodied AI, using reinforcement learning to help robots adapt to changes in joint strength.</p></div>
+        <div class="bio-lines"><p data-content="profile.bio" class="bio">I am a third-year Ph.D. student at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.</p><p data-content="profile.researchIntro" class="research-intro">I study multimodal fusion and robust perception for autonomous vehicles and UAVs. A detector can learn to recognize objects without learning when to distrust a sensor. I seek to understand where human knowledge should guide learning and where neural networks should be free to discover their own solutions.</p><p data-content="profile.researchExtension" class="research-extension">I also explore this question in embodied AI, using reinforcement learning to help robots adapt to changes in joint strength.</p></div>
         <div class="recent"><span data-content="ui.recent">Recent acceptances</span><a href="#grace">Grace-BEV · IEEE TPAMI</a><a href="#fmrr">FMRR · Neurocomputing</a></div>
       </section>
       <section class="research-section" id="research" aria-labelledby="research-heading"><div class="section-heading"><h2 data-content="ui.researchTitle" id="research-heading">Research interests</h2></div><dl class="research-list">
-      <div class="research-area"><dt data-content="ui.research1">Multimodal and cooperative perception</dt><dd data-content="ui.research1Text">Grace-BEV detects objects in 3D from cameras alone when LiDAR fails. ReinSeg uses multiple camera views to segment road hazards with few LiDAR returns. For teams of UAVs, I estimate the reliability of each view and correct degraded features before fusion.</dd></div>
-      <div class="research-area"><dt data-content="ui.research2">Embodied AI and reinforcement learning</dt><dd data-content="ui.research2Text">I train control policies to redistribute effort across joints as individual actuators weaken.</dd></div>
+      <div class="research-area"><dt data-content="ui.research1">Multimodal and cooperative perception</dt><dd data-content="ui.research1Text">I use depth completion during pretraining to help compact image encoders learn 3D geometry. In camera–LiDAR fusion, I preserve a camera-only path and let the detector learn when to rely on it. For teams of UAVs, I model the reliability of each view so the detector can correct degraded features before fusion.</dd></div>
+      <div class="research-area"><dt data-content="ui.research2">Embodied AI and reinforcement learning</dt><dd data-content="ui.research2Text">I give a robot’s control policy an estimate of each joint’s remaining strength. The policy learns how to redistribute effort across joints.</dd></div>
       </dl></section>
       <section id="publications" class="publications-section" aria-labelledby="publications-heading"><div class="section-heading"><h2 data-content="ui.papersTitle" id="publications-heading">Selected publications</h2><span data-content="ui.papersCount" class="section-note">7 first-author papers</span></div>
         <div class="publication-year"><span>2026</span></div>
