@@ -87,7 +87,7 @@ const html = `<!doctype html>
     <main id="main">
       <section class="about" id="about" aria-labelledby="name-heading">
         <h1 id="name-heading">${tx('profile.name')}</h1>
-        <div class="bio-lines">${tx('profile.bio', 'p', 'class="bio"')}${tx('profile.researchIntro', 'p', 'class="research-intro"')}${tx('profile.researchExtension', 'p', 'class="research-extension"')}</div>
+        <div class="bio-lines">${tx('profile.bio', 'p', 'class="bio"')}${tx('profile.researchIntro', 'p', 'class="research-intro"')}${tx('profile.researchApproach', 'p', 'class="research-approach"')}${tx('profile.researchTools', 'p', 'class="research-tools"')}${tx('profile.researchExtension', 'p', 'class="research-extension"')}</div>
         ${recent.length ? `<div class="recent">${tx('ui.recent', 'span')}${recent.map(p => `<a href="#${escape(p.key)}">${escape(p.shortName)} · ${escape(p.venue)}</a>`).join('')}</div>` : ''}
       </section>
       <section class="research-section" id="research" aria-labelledby="research-heading"><div class="section-heading">${tx('ui.researchTitle', 'h2', 'id="research-heading"')}</div><dl class="research-list">
