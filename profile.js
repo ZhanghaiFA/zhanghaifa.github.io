@@ -9,7 +9,7 @@ window.HOMEPAGE_PROFILE = {
   "advisor2": "Prof. Zhiqiang Zuo",
   "email": "zhanghaifa@tju.edu.cn",
   "githubUrl": "https://github.com/ZhanghaiFA",
-  "bio": "I am a Ph.D. student in the School of Electrical and Information Engineering at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.",
-  "researchIntro": "I design object detectors that adapt when sensors fail or disagree. I study how to weight camera, LiDAR, depth, and thermal data before combining them.",
-  "researchExtension": "I also study how UAVs can share observations and how robots can adapt as individual joints lose strength."
+  "bio": "I am a third-year Ph.D. student at Tianjin University, advised by Prof. Yijing Wang and Prof. Zhiqiang Zuo.",
+  "researchIntro": "I study multimodal fusion and robust perception for autonomous systems. My work focuses on how self-driving vehicles and teams of UAVs can detect objects in 3D when sensors fail or produce misleading data. I develop methods that adjust how much each sensor or viewpoint contributes to a prediction.",
+  "researchExtension": "I also work on embodied AI, using reinforcement learning to help robots adapt to changes in joint strength."
 };
