@@ -48,7 +48,7 @@ nav a:hover { color: var(--accent); }
 main { min-width: 0; }
 h1 { font-family: var(--serif); font-size: clamp(2.4rem,4.2vw,3.1rem); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
 .bio-lines { margin-top: 1.4rem; display: grid; gap: .95rem; max-width: 41rem; }
-.bio-lines p { font-size: 1.125rem; line-height: 1.72; color: var(--text); }
+.bio-lines p { font-size: 1.125rem; line-height: 1.72; color: var(--text); text-wrap: pretty; }
 
 .recent { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem 1.15rem; margin-top: 1.45rem; font: .9rem/1.6 var(--sans); }
 .recent span { font-weight: 600; color: var(--ink); }
@@ -65,8 +65,9 @@ h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height
 
 /* Research interests */
 .research-area { display: grid; grid-template-columns: 14.5rem minmax(0,1fr); gap: 1.5rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-.research-area dt { color: var(--ink); font-size: 1.0313rem; line-height: 1.6; }
-.research-area dd { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.research-area dt { color: var(--ink); font-size: 1.0313rem; line-height: 1.6; text-wrap: balance; }
+.research-area dd { color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+.research-area dd p + p { margin-top: .7rem; }
 
 /* Publications */
 .publication-year { margin-top: 1.4rem; font-family: var(--sans); color: var(--faint); font-size: .8438rem; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .02em; }

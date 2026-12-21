@@ -6,8 +6,9 @@ English academic homepage: https://zhanghaifa.github.io/
 
 - Edit `profile.js` for the biography, advisors, and contact information.
 - Edit `content.js` for publications, figure captions, and experimental results. Papers appear on the page in the order they are listed in this file; each needs a `date` such as `November 2026`, and may set `primaryClass` (default `cs.CV`) and, when `accepted` is true, a `venue`.
-- For an accepted journal paper, set `venue` and list the journal authors in `authors`. If the linked preprint has different authors, set `preprintAuthors` to generate a separately labeled arXiv citation. Set `shortName` to include the paper under recent acceptances. Keep `date` as the arXiv posting month.
-- Add a `researchN` / `researchNText` pair in `content.js` to add a row to the research interests list.
+- For an accepted journal paper, set `venue` and list the journal authors in `authors`. If the linked preprint has different authors, set `preprintAuthors` to generate a separately labeled arXiv citation. Set `shortName` to feature the paper below the bio. Keep `date` as the arXiv posting month.
+- For a published conference paper, keep `accepted` true and add `proceedings` with `booktitle`, `volume`, `pages`, and `doi` to show its publication status, link to the proceedings, and generate a conference citation. The arXiv and PDF links stay available.
+- Add a `researchN` / `researchNText` pair in `content.js` to add a research interest. Use `researchNOutlook` for an optional second paragraph.
 - Edit `styles.css` for the visual design.
 - Run `node scripts/build.cjs` after changing any of these files or `site.js`.
 - Commit the source files and the generated `index.html`, then push to `main`.

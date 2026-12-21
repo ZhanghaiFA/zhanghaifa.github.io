@@ -27,20 +27,38 @@ function asset(file) {
 const MONTHS = { January: '01', February: '02', March: '03', April: '04', May: '05', June: '06', July: '07', August: '08', September: '09', October: '10', November: '11', December: '12' };
 function bibtex(paper) {
   const year = paper.date.split(' ')[1];
+  if (paper.proceedings) {
+    const { booktitle, volume, pages, doi } = paper.proceedings;
+    return `@inproceedings{${paper.bibKey},
+  title = {${paper.bibTitle}},
+  author = {${paper.authors.join(' and ')}},
+  booktitle = {${booktitle}},
+  series = {Lecture Notes in Computer Science},
+  volume = {${volume}},
+  pages = {${pages}},
+  publisher = {Springer},
+  year = {${year}},
+  doi = {${doi}},
+  url = {https://doi.org/${doi}}
+}`;
+  }
   return `@misc{${paper.bibKey},\n  title = {${paper.bibTitle}},\n  author = {${(paper.preprintAuthors || paper.authors).join(' and ')}},\n  year = {${year}},\n  eprint = {${paper.id}},\n  archivePrefix = {arXiv},\n  primaryClass = {${paper.primaryClass || 'cs.CV'}},${paper.accepted && !paper.preprintAuthors ? '\n  note = {Accepted to ' + paper.venue + '},' : ''}\n  url = {https://arxiv.org/abs/${paper.id}}\n}`;
 }
 function publication(paper) {
   const base = 'paper.' + paper.key + '.';
   const abs = 'https://arxiv.org/abs/' + paper.id;
+  const doi = paper.proceedings ? 'https://doi.org/' + paper.proceedings.doi : null;
+  const doiLink = doi ? `<a href="${escape(doi)}" aria-label="DOI: ${escape(paper.title)}">DOI</a>` : '';
+  const efficiencyLink = paper.efficiencySource ? ` <a href="${escape(paper.efficiencySource)}" target="_blank" rel="noopener noreferrer">Efficiency results</a>` : '';
   const [month, year] = paper.date.split(' ');
   if (!MONTHS[month]) throw new Error('Unknown month in date: ' + paper.date);
   if (paper.accepted && !paper.venue) throw new Error('Accepted paper needs a venue: ' + paper.key);
   const venue = paper.accepted
-    ? `<span class="venue accepted">${escape(paper.venue)} · Accepted</span>`
+    ? `<span class="venue accepted">${escape(paper.venue)} · ${doi ? 'Published' : 'Accepted'}</span>`
     : tx('ui.preprint', 'span', 'class="venue"');
   return `<article class="publication" id="${paper.key}" aria-labelledby="paper-${paper.key}">
     <p class="publication-meta">${venue}${paper.accepted ? '' : `<span class="meta-sep" aria-hidden="true">·</span>${tx(base + 'date', 'time', `datetime="${year}-${MONTHS[month]}"`)}`}</p>
-    <h3 id="paper-${paper.key}"><a href="${abs}">${tx(base + 'title')}</a></h3>
+    <h3 id="paper-${paper.key}"><a href="${escape(doi || abs)}">${tx(base + 'title')}</a></h3>
     <p class="authors">${paper.authors.map(author => author === 'Haifa Zhang' ? '<strong>' + escape(author) + '</strong>' : `<span>${escape(author)}</span>`).join(', ')}</p>
     ${tx(base + 'takeaway', 'p', 'class="paper-takeaway"')}
     <figure class="paper-figure">
@@ -51,7 +69,7 @@ function publication(paper) {
     </figure>
     <aside class="result-box" aria-label="Key result"><div class="result-metric">${tx(base + 'metric', 'strong')}${tx(base + 'metricLabel', 'span', 'class="metric-context"')}</div><div class="result-text">${tx(base + 'resultHighlight', 'p', 'class="result-highlight"')}${tx(base + 'resultCondition', 'p', 'class="result-condition"')}</div></aside>
     <ul class="paper-keywords" aria-label="Research keywords">${paper.keywords.map(keyword => `<li>${escape(keyword)}</li>`).join('')}</ul>
-    <div class="paper-links"><a href="${abs}" aria-label="arXiv: ${escape(paper.title)}">arXiv</a><a href="https://arxiv.org/pdf/${paper.id}" aria-label="PDF: ${escape(paper.title)}">PDF</a><details class="citation">${tx(paper.preprintAuthors ? 'ui.preprintCitation' : 'ui.citation', 'summary')}<pre><code>${escape(bibtex(paper))}</code></pre></details><details class="paper-details"><summary>${tx('ui.paperDetails')}</summary><dl class="paper-explanation"><div>${tx('ui.problem', 'dt')}${tx(base + 'problem', 'dd')}</div><div>${tx('ui.method', 'dt')}${tx(base + 'method', 'dd')}</div><div>${tx('ui.result', 'dt')}<dd>${tx(base + 'result')} <a href="${paper.resultSource}" target="_blank" rel="noopener noreferrer">${tx('ui.evidence')}</a></dd></div></dl></details></div>
+    <div class="paper-links">${doiLink}<a href="${abs}" aria-label="arXiv: ${escape(paper.title)}">arXiv</a><a href="https://arxiv.org/pdf/${paper.id}" aria-label="PDF: ${escape(paper.title)}">PDF</a><details class="citation">${tx(paper.preprintAuthors ? 'ui.preprintCitation' : 'ui.citation', 'summary')}<pre><code>${escape(bibtex(paper))}</code></pre></details><details class="paper-details"><summary>${tx('ui.paperDetails')}</summary><dl class="paper-explanation"><div>${tx('ui.problem', 'dt')}${tx(base + 'problem', 'dd')}</div><div>${tx('ui.method', 'dt')}${tx(base + 'method', 'dd')}</div><div>${tx('ui.result', 'dt')}<dd>${tx(base + 'result')} <a href="${paper.resultSource}" target="_blank" rel="noopener noreferrer">${tx('ui.evidence')}</a>${efficiencyLink}</dd></div></dl></details></div>
   </article>`;
 }
 // Papers are grouped under their year, in the order they appear in content.js.
@@ -87,11 +105,11 @@ const html = `<!doctype html>
     <main id="main">
       <section class="about" id="about" aria-labelledby="name-heading">
         <h1 id="name-heading">${tx('profile.name')}</h1>
-        <div class="bio-lines">${tx('profile.bio', 'p', 'class="bio"')}${tx('profile.researchIntro', 'p', 'class="research-intro"')}${tx('profile.researchApproach', 'p', 'class="research-approach"')}${tx('profile.researchTools', 'p', 'class="research-tools"')}${tx('profile.researchExtension', 'p', 'class="research-extension"')}</div>
+        <div class="bio-lines">${tx('profile.bio', 'p', 'class="bio"')}${tx('profile.researchIntro', 'p', 'class="research-intro"')}${tx('profile.researchExamples', 'p', 'class="research-examples"')}${tx('profile.researchApproach', 'p', 'class="research-approach"')}</div>
         ${recent.length ? `<div class="recent">${tx('ui.recent', 'span')}${recent.map(p => `<a href="#${escape(p.key)}">${escape(p.shortName)} · ${escape(p.venue)}</a>`).join('')}</div>` : ''}
       </section>
       <section class="research-section" id="research" aria-labelledby="research-heading"><div class="section-heading">${tx('ui.researchTitle', 'h2', 'id="research-heading"')}</div><dl class="research-list">
-      ${interests.map(key => `<div class="research-area">${tx('ui.' + key, 'dt')}${tx('ui.' + key + 'Text', 'dd')}</div>`).join('\n      ')}
+      ${interests.map(key => `<div class="research-area">${tx('ui.' + key, 'dt')}<dd>${tx('ui.' + key + 'Text', 'p')}${content.ui[key + 'Outlook'] ? tx('ui.' + key + 'Outlook', 'p') : ''}</dd></div>`).join('\n      ')}
       </dl></section>
       <section id="publications" class="publications-section" aria-labelledby="publications-heading"><div class="section-heading">${tx('ui.papersTitle', 'h2', 'id="publications-heading"')}${tx('ui.papersCount', 'span', 'class="section-note"')}</div>
         ${years.map(year => `<div class="publication-year"><span>${year}</span></div>
